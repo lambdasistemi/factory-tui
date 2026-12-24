@@ -56,7 +56,7 @@ jobs:
       matrix:
         include:
           - arch: aarch64-darwin
-            runner: macos-14
+            runner: macos-15
     env:
       TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
       MODE: >-
@@ -101,7 +101,7 @@ jobs:
           fi
 
       - name: Build, smoke-test, and optionally publish Darwin Homebrew artifacts
-        uses: paolino/dev-assets/darwin-homebrew-release@v0.1.0
+        uses: paolino/dev-assets/darwin-homebrew-release@f0b6965054349ee866e4a1261efd378594382058
         with:
           mode: ${{ env.MODE }}
           tag: ${{ env.TAG }}
