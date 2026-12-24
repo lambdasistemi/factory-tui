@@ -42,6 +42,18 @@ Linux binary from
 
 https://github.com/lambdasistemi/factory-tui/releases/latest
 
+From the release after v0.1.0 that page also has a DEB and an RPM. Download the
+one for your system (`x86_64` or `aarch64`), then in the download folder:
+
+```
+sudo dpkg -i factory-tui-*-x86_64-linux.deb
+sudo rpm -U --nosignature factory-tui-*-x86_64-linux.rpm
+```
+
+Only root can change what these packages install. An earlier package is
+replaced by installing the new one over it; on a machine that also has Nix, the
+new package first prints what to do.
+
 ## Run
 
 ```tmux
