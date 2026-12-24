@@ -43,11 +43,11 @@ Linux binary from
 https://github.com/lambdasistemi/factory-tui/releases/latest
 
 From the release after v0.1.0 that page also has a DEB and an RPM. Download the
-one for your system (`x86_64` or `aarch64`), then in the download folder:
+one for your system (`x86_64` or `aarch64`) into an empty folder, and there:
 
 ```
-sudo dpkg -i factory-tui-*-x86_64-linux.deb
-sudo rpm -U --nosignature factory-tui-*-x86_64-linux.rpm
+sudo dpkg -i factory-tui-*.deb
+sudo rpm -U --nosignature factory-tui-*.rpm
 ```
 
 Only root can change what these packages install. An earlier package is
