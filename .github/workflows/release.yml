@@ -13,12 +13,20 @@ env:
 
 # release-please maintains the release PR (Cargo.toml + CHANGELOG) and, when it
 # merges, cuts the `v<version>` tag. The tag push then triggers the Linux
-# Release and Darwin Release workflows.
+# Release and Darwin Release workflows. It does so only for a tag made with the
+# app's token: GitHub starts no workflow for one made with the workflow's own.
 jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
+      - name: Mint a release token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
       - uses: googleapis/release-please-action@v4
         id: release
         with:
+          token: ${{ steps.app-token.outputs.token }}
           release-type: rust
